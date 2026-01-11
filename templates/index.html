@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome</h2>
+<p class="muted">Pick a tool from the left sidebar to get started.</p>
+<ul class="linklist">
+  <li><a href="{{ url_for('ui.merge_form') }}">Merge PDFs</a></li>
+  <li><a href="{{ url_for('ui.split_form') }}">Split PDF (one file per page)</a></li>
+  <li><a href="{{ url_for('ui.convert_images_to_pdf_form') }}">Convert images to PDF</a></li>
+  <li><a href="{{ url_for('ui.convert_office_to_pdf_form') }}">Convert Office to PDF (Word / Excel / PowerPoint)</a></li>
+  <li><a href="{{ url_for('ui.render_pages_to_images_form') }}">Render PDF pages to images</a></li>
+  <li><a href="{{ url_for('ui.password_form') }}">Set password (encrypt)</a></li>
+  <li><a href="{{ url_for('ui.optimize_form') }}">Optimize PDF size</a></li>
+</ul>
+{% endblock %}

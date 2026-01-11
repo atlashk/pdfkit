@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>PDF to Images</h2>
+  <form method="post" action="{{ url_for('ui.render_pages_to_images_run') }}" enctype="multipart/form-data">
+    <label>Input PDF <span class="req">*</span></label>
+    <input type="file" name="file" accept="application/pdf" required />
+    <div class="row">
+      <div>
+        <label>Format</label>
+        <select name="format">
+          <option value="png" selected>png</option>
+          <option value="jpg">jpg</option>
+          <option value="jpeg">jpeg</option>
+        </select>
+      </div>
+      <div>
+        <label>DPI</label>
+        <input type="number" name="dpi" value="200" min="36" max="1200" />
+      </div>
+    </div>
+    <button type="submit">Render to ZIP</button>
+  </form>
+  <p><a href="{{ url_for('ui.home') }}">Back</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Office to PDF</h2>
+  <form method="post" action="{{ url_for('ui.convert_office_to_pdf_run') }}" enctype="multipart/form-data">
+    <label>Input file <span class="req">*</span></label>
+    <input type="file" name="file" accept=".doc,.docx,.odt,.rtf,.xls,.xlsx,.ods,.csv,.ppt,.pptx,.odp" required />
+    <div class="row">
+      <div>
+        <label>Type</label>
+        <select name="kind">
+          <option value="auto" selected>auto</option>
+          <option value="word">word</option>
+          <option value="excel">excel</option>
+          <option value="powerpoint">powerpoint</option>
+        </select>
+      </div>
+      <div>
+        <label>Engine</label>
+        <select name="engine">
+          <option value="libreoffice" selected>libreoffice</option>
+          <option value="msoffice">msoffice</option>
+        </select>
+      </div>
+    </div>
+    <p class="muted">LibreOffice path is read from .env (LIBREOFFICE_PATH). MS Office requires Windows + MS Office + pywin32.</p>
+    <label>Output filename</label>
+    <input type="text" name="output_name" value="output.pdf" />
+    <button type="submit">Convert</button>
+  </form>
+  <p><a href="{{ url_for('ui.home') }}">Back</a></p>
+</div>
+{% endblock %}

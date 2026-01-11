@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Optimize PDF</h2>
+  <form method="post" action="{{ url_for('ui.optimize_run') }}" enctype="multipart/form-data">
+    <label>Input PDF <span class="req">*</span></label>
+    <input type="file" name="file" accept="application/pdf" required />
+    <div class="row">
+      <div>
+        <label>Method</label>
+        <select name="method">
+          <option value="pikepdf" selected>pikepdf</option>
+          <option value="gs">gs</option>
+          <option value="raster">raster</option>
+        </select>
+      </div>
+      <div>
+        <label>Linearize (pikepdf)</label>
+        <select name="linearize">
+          <option value="no" selected>no</option>
+          <option value="yes">yes</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>GS preset (gs)</label>
+        <select name="gs_preset">
+          <option value="screen">screen</option>
+          <option value="ebook" selected>ebook</option>
+          <option value="printer">printer</option>
+          <option value="prepress">prepress</option>
+        </select>
+      </div>
+    </div>
+    <p class="muted">Ghostscript path is read from .env (GHOSTSCRIPT_PATH).</p>
+    <div class="row">
+      <div>
+        <label>Raster DPI (raster)</label>
+        <input type="number" name="raster_dpi" value="150" min="36" max="1200" />
+      </div>
+      <div>
+        <label>Raster JPEG quality (raster)</label>
+        <input type="number" name="raster_jpeg_quality" value="75" min="1" max="100" />
+      </div>
+      <div>
+        <label>Raster grayscale (raster)</label>
+        <select name="raster_grayscale">
+          <option value="no" selected>no</option>
+          <option value="yes">yes</option>
+        </select>
+      </div>
+    </div>
+    <label>Output filename</label>
+    <input type="text" name="output_name" value="optimized.pdf" />
+    <button type="submit">Optimize</button>
+  </form>
+  <p><a href="{{ url_for('ui.home') }}">Back</a></p>
+</div>
+{% endblock %}

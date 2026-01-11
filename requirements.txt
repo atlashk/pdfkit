@@ -1,0 +1,4 @@
+pikepdf>=10.0.0
+PyMuPDF>=1.23.0
+Flask>=3.0.0
+pywin32>=306; platform_system=="Windows"
