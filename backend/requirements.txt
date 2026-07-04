@@ -1,0 +1,13 @@
+# Web API
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+pydantic-settings>=2.6.0
+
+# PDF / document processing (framework-agnostic core)
+pikepdf>=10.9.0
+PyMuPDF>=1.28.0
+pywin32>=312; platform_system=="Windows"
+
+# Optional S3 storage backend (PDFKIT_STORAGE_BACKEND=s3)
+boto3>=1.35.0

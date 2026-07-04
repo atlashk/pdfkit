@@ -1,74 +1,64 @@
-# pdfkit
+# PDF Kit
 
-A small PDF utility for common PDF operations.
+A PDF toolbox — merge, split, convert, protect, and optimize PDFs. Single
+monorepo with two apps:
 
-**Features**
-- Merge PDFs
-- Split PDFs (one page per file)
-- Convert images / Office files to PDF
-- Render PDF pages to images (one image per page)
-- Set a password (encrypt)
-- Optimize output size (re-save/compress)
-
-## Requirements
-
-- Python 3.10+
-
-## Quick Start
-
-Install dependencies:
-
-```bash
-python -m pip install -r requirements.txt
+```
+pdfkit/
+├── backend/    FastAPI  (async PDF processing API, in-process worker pool)
+└── frontend/   Next.js + TypeScript + Tailwind + shadcn/ui  (web UI)
 ```
 
-Start the Web UI:
+## Architecture
 
-```bash
-python pdfkit.py
+```
+Browser ──▶ frontend (Next.js)
+                │  POST /api/<op>  ──▶  backend API (FastAPI)  ──▶ saves upload to storage
+                │                                                └─▶ submits job to worker pool
+                │  GET /api/jobs/{id}         ◀── job state (in-memory registry)
+                │  GET /api/jobs/{id}/result  ◀── finished file
+                ▼
+        ProcessPoolExecutor ──▶ processes PDF ──▶ writes result to storage
 ```
 
-Then open:
+## Quick start
 
-- http://127.0.0.1:8080/
-
-## Docker
-
-Build and run with Docker Compose:
+Start everything (API + frontend) with one command from the repo root:
 
 ```bash
 docker compose up --build
+# Frontend: http://localhost:3000
+# API:      http://localhost:8000  (docs: /docs)
 ```
 
-Then open:
+### Local development (without Docker)
 
-- http://127.0.0.1:8080/
-
-Or build and run directly:
+**Backend** — a single API process (jobs run in an in-process worker pool):
 
 ```bash
-docker build -t pdfkit:local .
-docker run --rm -p 8080:8080 pdfkit:local
+cd backend
+python -m venv .venv && . .venv/Scripts/activate   # Windows
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload --port 8000
 ```
 
-Notes:
+**Frontend**:
 
-- The container sets `PDFKIT_HOST=0.0.0.0` so the port is reachable from your machine.
-- The image includes LibreOffice and Ghostscript, so Office conversion (LibreOffice engine) and Ghostscript optimization work without configuring paths.
-- MS Office conversion (`engine=msoffice`) is Windows-only and won’t work in the Linux container.
-
-## Configuration
-
-Create a `.env` file in the project root to configure optional tool paths:
-
-```env
-GHOSTSCRIPT_PATH=C:\Program Files\gs\gs10.03.1\bin\gswin64c.exe
-LIBREOFFICE_PATH=C:\Program Files\LibreOffice\program\soffice.exe
+```bash
+cd frontend
+npm install
+cp .env.example .env.local     # NEXT_PUBLIC_API_BASE_URL -> backend URL
+npm run dev                     # http://localhost:3000
 ```
 
-Web UI settings (can be placed in `.env` too):
+See [`backend/README.md`](backend/README.md) and
+[`frontend/README.md`](frontend/README.md) for details.
 
-- `PDFKIT_HOST` (default: `127.0.0.1`)
-- `PDFKIT_PORT` (default: `8080`)
-- `PDFKIT_DEBUG` (default: `false`)
-- `PDFKIT_MAX_MB` (default: `100`)
+## Tech stack
+
+| Layer     | Stack |
+|-----------|-------|
+| Frontend  | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui |
+| Backend   | FastAPI, pydantic-settings |
+| Processing| pikepdf, PyMuPDF, LibreOffice, Ghostscript |
+| Storage   | filesystem (default) or S3/MinIO — pluggable |
